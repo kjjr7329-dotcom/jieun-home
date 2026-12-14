@@ -289,7 +289,7 @@ footer p { font-size:.78rem; }
       <div class="bar"></div>
     </div>
     <div class="about-grid reveal">
-      <div class="about-photo"><img src="albums/2026-autumn-hike/04.jpg" alt="산행 중인 JIEUN"></div>
+      <div class="about-photo"><img src="2026-autumn-hike/04.jpg" alt="산행 중인 JIEUN"></div>
       <div class="about-text">
         <p>안녕하세요, <strong>JIEUN</strong>입니다. 평일에는 <strong>공무원</strong>으로 일하고, 퇴근하면 <strong>두 아이의 엄마</strong>로 또 하루를 삽니다. 정신없이 바쁘지만, 그 바쁨 속에서도 나를 잃지 않으려고 해요.</p>
         <p>그래서 좋아하는 것들을 꼭 챙깁니다. 주말엔 <strong>산에 오르고 트래킹</strong>을 하고, 코트에서 <strong>테니스</strong>공을 치고, 시간이 나면 <strong>여행</strong>을 떠나요. 잠들기 전 몇 페이지의 <strong>독서</strong>, 가족을 위해 차리는 <strong>요리</strong>도 저에게는 소중한 쉼표예요.</p>
@@ -397,7 +397,7 @@ footer p { font-size:.78rem; }
 /* ==========================================================
    ★ 앨범 데이터 ★
    새 앨범 추가: 아래 목록 맨 위에 { ... } 블록 하나를 복사해서 수정
-   - id    : albums 폴더 안의 폴더 이름 (사진은 01.jpg, 02.jpg … / 작은 사진은 t 폴더)
+   - id    : 사진 폴더 이름 (사진은 01.jpg, 02.jpg … / 작은 사진은 t 폴더)
    - cover : 표지로 쓸 사진 번호
    - photos: [사진 번호, '촬영 날짜'] 순서대로
    ========================================================== */
@@ -432,8 +432,8 @@ const ALBUMS = [
 ];
 
 const pad = n => String(n).padStart(2,'0');
-const big = (a,n) => `albums/${a.id}/${pad(n)}.jpg`;
-const thumb = (a,n) => `albums/${a.id}/t/${pad(n)}.jpg`;
+const big = (a,n) => `${a.id}/${pad(n)}.jpg`;
+const thumb = (a,n) => `${a.id}/t/${pad(n)}.jpg`;
 const $ = id => document.getElementById(id);
 
 /* 통계 */
