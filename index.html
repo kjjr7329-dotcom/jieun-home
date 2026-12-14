@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jieun-days.vercel.app/">
 <meta property="og:title" content="JIEUN's Days · 내가 사랑하는 것에서 행복 찾기">
-<meta property="og:description" content="산 위에서, 코트 위에서 — 좋아하는 것들과 함께한 순간을 모았어요 🌿">
+<meta property="og:description" content="여행, 산행, 아이들과의 계절 — 좋아하는 것들과 함께한 순간을 앨범으로 모았어요 🌿">
 <meta property="og:image" content="https://jieun-days.vercel.app/icons/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,102 +25,55 @@
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
 <style>
 :root {
-  --bg:    #faf6f2;
-  --bg2:   #f3ebe3;
-  --white: #ffffff;
-  --ink:   #1f1a17;
-  --ink2:  #5e5650;
-  --ink3:  #9d948d;
-  --main:  #b5654a;   /* 테라코타 */
-  --main2: #d0866b;
-  --soft:  #f8e7df;
-  --line:  rgba(31,26,23,0.1);
+  --bg:#faf6f2; --bg2:#f3ebe3; --white:#fff;
+  --ink:#1f1a17; --ink2:#5e5650; --ink3:#9d948d;
+  --main:#b5654a; --main2:#d0866b; --soft:#f8e7df;
+  --line:rgba(31,26,23,0.1);
 }
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior: smooth; }
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
 body { background:var(--bg); color:var(--ink); font-family:'Pretendard',-apple-system,sans-serif; overflow-x:hidden; }
+body.lock { overflow:hidden; }
+button { font-family:inherit; }
 
-/* ── 음악 버튼 ── */
-.music-btn {
-  position:fixed; bottom:1.75rem; right:1.75rem; z-index:300;
-  width:48px; height:48px; border-radius:50%;
-  background:var(--main); border:none; color:#fff; font-size:1.15rem;
-  cursor:pointer; display:flex; align-items:center; justify-content:center;
-  box-shadow:0 4px 20px rgba(181,101,74,0.35); transition:transform .2s,background .2s;
-}
+/* 음악 버튼 */
+.music-btn { position:fixed; bottom:1.75rem; right:1.75rem; z-index:300; width:48px; height:48px; border-radius:50%;
+  background:var(--main); border:none; color:#fff; font-size:1.15rem; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 20px rgba(181,101,74,.35); transition:transform .2s,background .2s; }
 .music-btn:hover { transform:scale(1.08); background:var(--main2); }
 .music-btn.playing { animation:pulse 2s infinite; }
 @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(181,101,74,.4)} 70%{box-shadow:0 0 0 12px rgba(181,101,74,0)} 100%{box-shadow:0 0 0 0 rgba(181,101,74,0)} }
 
-/* ── 네비 ── */
-nav {
-  position:fixed; top:0; width:100%; z-index:100; height:60px; padding:0 2.5rem;
-  display:flex; align-items:center; justify-content:space-between;
-  background:rgba(250,246,242,.92); backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
-}
+/* 네비 */
+nav { position:fixed; top:0; width:100%; z-index:100; height:60px; padding:0 2.5rem; display:flex; align-items:center; justify-content:space-between;
+  background:rgba(250,246,242,.92); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
 .nav-logo { font-family:'DM Serif Display',serif; font-size:1.05rem; }
 .nav-logo span { color:var(--main); }
 .nav-links { display:flex; gap:2rem; list-style:none; }
 .nav-links a { font-size:.82rem; font-weight:500; color:var(--ink2); text-decoration:none; transition:color .2s; }
 .nav-links a:hover { color:var(--main); }
 
-/* ── HERO ── */
-.hero {
-  min-height:100vh; display:grid; grid-template-columns:1fr 1fr;
-  align-items:center; gap:4rem; max-width:1160px; margin:0 auto;
-  padding:60px 2.5rem 0;
-}
-.hero-eyebrow {
-  display:inline-flex; align-items:center; gap:.4rem;
-  font-size:.72rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
-  color:var(--main); background:var(--soft); padding:.3rem .85rem; border-radius:100px;
-  margin-bottom:1.5rem; opacity:0; animation:up .8s .1s forwards;
-}
-.hero-name {
-  font-family:'DM Serif Display',serif; font-size:clamp(2.8rem,5.5vw,4.8rem);
-  line-height:1.08; margin-bottom:1.25rem; opacity:0; animation:up .8s .25s forwards;
-}
+/* HERO */
+.hero { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:4rem; max-width:1160px; margin:0 auto; padding:60px 2.5rem 0; }
+.hero-eyebrow { display:inline-flex; align-items:center; gap:.4rem; font-size:.72rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--main); background:var(--soft); padding:.3rem .85rem; border-radius:100px; margin-bottom:1.5rem; opacity:0; animation:up .8s .1s forwards; }
+.hero-name { font-family:'DM Serif Display',serif; font-size:clamp(2.8rem,5.5vw,4.8rem); line-height:1.08; margin-bottom:1.25rem; opacity:0; animation:up .8s .25s forwards; }
 .hero-name em { font-style:italic; color:var(--main); }
-.hero-desc {
-  font-size:1rem; font-weight:300; color:var(--ink2); line-height:1.75;
-  max-width:440px; margin-bottom:2rem; opacity:0; animation:up .8s .4s forwards;
-}
-.hero-tags {
-  display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:2rem;
-  opacity:0; animation:up .8s .5s forwards;
-}
-.tag {
-  padding:.3rem .85rem; border:1.5px solid var(--line); border-radius:100px;
-  font-size:.78rem; font-weight:500; color:var(--ink2); background:var(--white); transition:all .2s;
-}
+.hero-desc { font-size:1rem; font-weight:300; color:var(--ink2); line-height:1.75; max-width:440px; margin-bottom:2rem; opacity:0; animation:up .8s .4s forwards; }
+.hero-tags { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:2rem; opacity:0; animation:up .8s .5s forwards; }
+.tag { padding:.3rem .85rem; border:1.5px solid var(--line); border-radius:100px; font-size:.78rem; font-weight:500; color:var(--ink2); background:var(--white); transition:all .2s; }
 .tag:hover { border-color:var(--main); color:var(--main); background:var(--soft); }
 .hero-cta { display:flex; gap:.85rem; flex-wrap:wrap; opacity:0; animation:up .8s .6s forwards; }
-.btn {
-  padding:.72rem 1.6rem; border-radius:7px; font-size:.85rem; font-weight:600;
-  text-decoration:none; cursor:pointer; border:none; transition:all .22s;
-  font-family:'Pretendard',sans-serif;
-}
+.btn { padding:.72rem 1.6rem; border-radius:7px; font-size:.85rem; font-weight:600; text-decoration:none; cursor:pointer; border:none; transition:all .22s; }
 .btn-primary { background:var(--main); color:#fff; }
 .btn-primary:hover { background:var(--main2); transform:translateY(-2px); box-shadow:0 6px 20px rgba(181,101,74,.28); }
 .btn-outline { background:transparent; color:var(--main); border:1.5px solid var(--main); }
 .btn-outline:hover { background:var(--soft); }
 
-/* 프로필 카드 */
-.hero-card {
-  background:var(--white); border-radius:20px; padding:2.25rem;
-  box-shadow:0 20px 60px rgba(31,26,23,.09), 0 4px 14px rgba(31,26,23,.05);
-  position:relative; opacity:0; animation:fadeIn 1s .45s forwards;
-}
-.hero-card::before {
-  content:''; position:absolute; top:0; left:2rem; right:2rem; height:3px;
-  background:linear-gradient(90deg,var(--main),var(--main2)); border-radius:0 0 3px 3px;
-}
-.card-photo {
-  width:88px; height:88px; border-radius:50%; background:var(--soft);
-  margin-bottom:1.1rem; border:3px solid var(--white);
-  box-shadow:0 4px 14px rgba(181,101,74,.22); overflow:hidden;
-}
+.hero-card { background:var(--white); border-radius:20px; padding:2.25rem; box-shadow:0 20px 60px rgba(31,26,23,.09),0 4px 14px rgba(31,26,23,.05);
+  position:relative; opacity:0; animation:fadeIn 1s .45s forwards; }
+.hero-card::before { content:''; position:absolute; top:0; left:2rem; right:2rem; height:3px; background:linear-gradient(90deg,var(--main),var(--main2)); border-radius:0 0 3px 3px; }
+.card-photo { width:88px; height:88px; border-radius:50%; background:var(--soft); margin-bottom:1.1rem; border:3px solid var(--white); box-shadow:0 4px 14px rgba(181,101,74,.22); overflow:hidden; }
 .card-photo img { width:100%; height:100%; object-fit:cover; }
 .card-name { font-family:'DM Serif Display',serif; font-size:1.3rem; margin-bottom:.2rem; }
 .card-role { font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--main); margin-bottom:.9rem; }
@@ -128,125 +81,110 @@ nav {
 .card-list { display:flex; flex-direction:column; gap:.55rem; }
 .card-row { display:flex; align-items:center; gap:.65rem; font-size:.83rem; font-weight:500; color:var(--ink2); }
 .card-icon { width:28px; height:28px; border-radius:6px; background:var(--soft); font-size:.9rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.card-stats { display:flex; gap:1.75rem; margin-top:1.2rem; padding-top:1.1rem; border-top:1px solid var(--line); }
+.card-stats b { display:block; font-family:'DM Serif Display',serif; font-size:1.5rem; color:var(--main); font-weight:400; }
+.card-stats span { font-size:.72rem; color:var(--ink3); }
 
-@keyframes up     { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:none} }
-@keyframes fadeIn { from{opacity:0;transform:scale(.97)}       to{opacity:1;transform:none} }
+@keyframes up { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:none} }
+@keyframes fadeIn { from{opacity:0;transform:scale(.97)} to{opacity:1;transform:none} }
 
-/* ── 섹션 공통 ── */
-.section      { padding:7rem 2.5rem; max-width:1160px; margin:0 auto; }
+/* 섹션 공통 */
+.section { padding:7rem 2.5rem; max-width:1160px; margin:0 auto; }
 .section-full { background:var(--bg2); }
 .section-full .inner { max-width:1160px; margin:0 auto; padding:7rem 2.5rem; }
 .s-label { font-size:.68rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--main); margin-bottom:.5rem; }
 .s-title { font-family:'DM Serif Display',serif; font-size:clamp(1.75rem,3.5vw,2.6rem); line-height:1.18; margin-bottom:.6rem; }
-.s-desc  { font-size:.95rem; font-weight:300; color:var(--ink2); line-height:1.8; max-width:520px; margin-bottom:3rem; }
+.s-desc { font-size:.95rem; font-weight:300; color:var(--ink2); line-height:1.8; max-width:540px; margin-bottom:3rem; }
 .bar { width:32px; height:3px; background:var(--main); border-radius:2px; margin:.6rem 0 1.6rem; }
 .reveal { opacity:0; transform:translateY(22px); transition:opacity .75s ease,transform .75s ease; }
 .reveal.on { opacity:1; transform:none; }
 
-/* ── ABOUT ── */
+/* ABOUT */
 .about-grid { display:grid; grid-template-columns:260px 1fr; gap:4rem; align-items:start; }
 .about-photo { width:100%; aspect-ratio:3/4; border-radius:16px; overflow:hidden; background:var(--bg); }
-.about-photo img { width:100%; height:100%; object-fit:cover; object-position:62% center; }
+.about-photo img { width:100%; height:100%; object-fit:cover; }
 .about-text p { font-size:.97rem; font-weight:300; color:var(--ink2); line-height:1.9; margin-bottom:1.25rem; }
 .about-text strong { color:var(--ink); font-weight:600; }
-.about-quote {
-  font-family:'DM Serif Display',serif; font-style:italic; font-size:1.15rem; color:var(--main);
-  padding-left:1rem; border-left:3px solid var(--main2); margin:1.75rem 0 0;
-}
+.about-quote { font-family:'DM Serif Display',serif; font-style:italic; font-size:1.15rem; color:var(--main); padding-left:1rem; border-left:3px solid var(--main2); margin-top:1.75rem; }
 .mini-label { font-size:.68rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--main); margin-bottom:1rem; }
 .role-list { display:flex; flex-wrap:wrap; gap:.65rem; }
 .role-item { display:flex; align-items:center; gap:.55rem; padding:.55rem 1rem; background:var(--white); border:1.5px solid var(--line); border-radius:10px; }
 .role-item .ri { font-size:1.1rem; }
-.role-item .rt { font-size:.82rem; font-weight:600; color:var(--ink); }
+.role-item .rt { font-size:.82rem; font-weight:600; }
 .role-item .rd { font-size:.72rem; color:var(--ink3); margin-top:.1rem; }
 
-/* ── 활동 기록 ── */
-.filter-bar { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:2.25rem; }
-.filter-btn {
-  padding:.38rem 1rem; border-radius:100px; border:1.5px solid var(--line);
-  background:var(--white); font-size:.78rem; font-weight:500; color:var(--ink2);
-  cursor:pointer; transition:all .2s; font-family:'Pretendard',sans-serif;
-}
-.filter-btn:hover  { border-color:var(--main); color:var(--main); }
-.filter-btn.active { background:var(--main); color:#fff; border-color:var(--main); }
-.log-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
-.log-card {
-  background:var(--white); border-radius:14px; border:1px solid var(--line);
-  overflow:hidden; transition:transform .25s,box-shadow .25s;
-}
-.log-card:hover { transform:translateY(-4px); box-shadow:0 14px 36px rgba(31,26,23,.09); }
-.log-card.hidden { display:none; }
-.log-thumb {
-  aspect-ratio:4/3; display:flex; align-items:center; justify-content:center;
-  font-size:2.8rem; background:var(--bg2); overflow:hidden; position:relative;
-}
-.log-thumb img { width:100%; height:100%; object-fit:cover; cursor:zoom-in; }
-.log-date-badge {
-  position:absolute; bottom:.65rem; left:.65rem;
-  background:rgba(0,0,0,0.52); backdrop-filter:blur(6px);
-  color:#fff; font-size:.68rem; font-weight:600;
-  padding:.28rem .65rem; border-radius:100px; letter-spacing:.04em; pointer-events:none;
-}
-.log-body { padding:1.1rem 1.25rem 1.25rem; }
-.log-meta  { font-size:.7rem; font-weight:700; letter-spacing:.1em; color:var(--main); text-transform:uppercase; margin-bottom:.35rem; }
-.log-title { font-weight:600; font-size:.95rem; margin-bottom:.4rem; }
-.log-desc  {
-  font-size:.83rem; font-weight:300; color:var(--ink2); line-height:1.65;
-  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical;
-  overflow:hidden; min-height:calc(1.65em * 3);
-}
+/* ── 앨범 목록 ── */
+.year-bar { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:2.25rem; }
+.year-btn { padding:.4rem 1.05rem; border-radius:100px; border:1.5px solid var(--line); background:var(--white); font-size:.8rem; font-weight:600; color:var(--ink2); cursor:pointer; transition:all .2s; }
+.year-btn:hover { border-color:var(--main); color:var(--main); }
+.year-btn.active { background:var(--main); color:#fff; border-color:var(--main); }
+.album-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2.25rem 1.75rem; }
+.album { cursor:pointer; text-align:left; background:none; border:none; color:inherit; display:block; width:100%; align-self:start; }
+.album-cover { position:relative; aspect-ratio:4/3; margin:0 10px 18px 0; }
+/* 사진이 겹쳐 쌓인 앨범 느낌 */
+.album-cover::before, .album-cover::after { content:''; position:absolute; inset:0; border-radius:14px; background:var(--white); border:1px solid var(--line); transition:transform .35s; }
+.album-cover::before { transform:translate(10px,10px) rotate(1.5deg); background:#efe4da; }
+.album-cover::after  { transform:translate(5px,5px) rotate(.6deg); }
+.album-cover img { position:relative; z-index:1; width:100%; height:100%; object-fit:cover; border-radius:14px; display:block; transition:transform .35s; box-shadow:0 8px 24px rgba(31,26,23,.12); }
+.album:hover .album-cover img { transform:translateY(-4px); }
+.album:hover .album-cover::before { transform:translate(14px,8px) rotate(3deg); }
+.album-count { position:absolute; z-index:2; top:.7rem; right:.7rem; background:rgba(0,0,0,.55); backdrop-filter:blur(6px); color:#fff; font-size:.7rem; font-weight:600; padding:.28rem .65rem; border-radius:100px; }
+.album-date { font-size:.72rem; font-weight:700; letter-spacing:.08em; color:var(--main); margin-bottom:.3rem; }
+.album-title { font-weight:700; font-size:1.05rem; margin-bottom:.35rem; }
+.album-desc { font-size:.84rem; font-weight:300; color:var(--ink2); line-height:1.6; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.album.hidden { display:none; }
+
+/* ── 앨범 열기 (전체 화면) ── */
+.album-view { position:fixed; inset:0; z-index:400; background:var(--bg); overflow-y:auto; display:none; }
+.album-view.open { display:block; animation:fadeIn .3s; }
+.av-head { position:sticky; top:0; z-index:2; background:rgba(250,246,242,.94); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+.av-head-in { max-width:1160px; margin:0 auto; padding:.9rem 2.5rem; display:flex; align-items:center; gap:1rem; }
+.av-back { border:1.5px solid var(--line); background:var(--white); border-radius:100px; padding:.45rem 1rem; font-size:.82rem; font-weight:600; color:var(--ink2); cursor:pointer; white-space:nowrap; }
+.av-back:hover { border-color:var(--main); color:var(--main); }
+.av-head-title { font-weight:700; font-size:.95rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.av-body { max-width:1160px; margin:0 auto; padding:2.5rem 2.5rem 5rem; }
+.av-date { font-size:.75rem; font-weight:700; letter-spacing:.12em; color:var(--main); margin-bottom:.4rem; }
+.av-title { font-family:'DM Serif Display',serif; font-size:clamp(1.8rem,4vw,2.8rem); line-height:1.15; margin-bottom:.7rem; }
+.av-desc { font-size:.95rem; font-weight:300; color:var(--ink2); line-height:1.8; max-width:620px; margin-bottom:2.2rem; }
+.av-grid { columns:3 260px; column-gap:12px; }
+.av-grid figure { break-inside:avoid; margin-bottom:12px; border-radius:10px; overflow:hidden; cursor:zoom-in; position:relative; background:var(--bg2); }
+.av-grid img { width:100%; display:block; transition:transform .4s; }
+.av-grid figure:hover img { transform:scale(1.03); }
+.av-grid figcaption { position:absolute; left:.5rem; bottom:.5rem; background:rgba(0,0,0,.5); color:#fff; font-size:.66rem; padding:.2rem .55rem; border-radius:100px; opacity:0; transition:opacity .2s; }
+.av-grid figure:hover figcaption { opacity:1; }
+.av-nav { display:flex; justify-content:space-between; gap:1rem; margin-top:3rem; padding-top:2rem; border-top:1px solid var(--line); }
+.av-nav button { flex:1; max-width:48%; text-align:left; background:var(--white); border:1px solid var(--line); border-radius:12px; padding:1rem 1.2rem; cursor:pointer; transition:border-color .2s; }
+.av-nav button:hover { border-color:var(--main); }
+.av-nav button.next { text-align:right; margin-left:auto; }
+.av-nav small { display:block; font-size:.7rem; color:var(--ink3); margin-bottom:.25rem; }
+.av-nav b { font-size:.9rem; }
 
 /* ── 사진 크게 보기 ── */
-.photo-viewer {
-  position:fixed; inset:0; z-index:500; display:none;
-  align-items:center; justify-content:center; padding:1rem;
-  background:rgba(10,10,8,.9); cursor:zoom-out;
-}
-.photo-viewer.open { display:flex; }
-.photo-viewer img { max-width:100%; max-height:100%; object-fit:contain; border-radius:8px; }
-.photo-viewer-close {
-  position:absolute; top:1rem; right:1rem; width:44px; height:44px; border-radius:50%;
-  border:none; background:rgba(255,255,255,.15); color:#fff; font-size:1.4rem; cursor:pointer;
-}
+.lightbox { position:fixed; inset:0; z-index:500; background:rgba(12,10,9,.95); display:none; align-items:center; justify-content:center; user-select:none; }
+.lightbox.open { display:flex; }
+.lb-img { max-width:calc(100% - 140px); max-height:calc(100% - 120px); object-fit:contain; border-radius:6px; }
+.lb-btn { position:absolute; border:none; background:rgba(255,255,255,.12); color:#fff; border-radius:50%; width:48px; height:48px; font-size:1.3rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s; }
+.lb-btn:hover { background:rgba(255,255,255,.25); }
+.lb-prev { left:1.2rem; top:50%; transform:translateY(-50%); }
+.lb-next { right:1.2rem; top:50%; transform:translateY(-50%); }
+.lb-close { top:1rem; right:1rem; width:44px; height:44px; }
+.lb-info { position:absolute; bottom:1.2rem; left:0; right:0; text-align:center; color:rgba(255,255,255,.75); font-size:.8rem; pointer-events:none; }
+.lb-info b { color:#fff; font-weight:600; }
 
-/* ── 페이지네이션 ── */
-.pagination { display:flex; align-items:center; justify-content:center; gap:.5rem; margin-top:2.5rem; }
-.page-btn, .page-arrow {
-  width:36px; height:36px; border-radius:50%;
-  border:1.5px solid var(--line); background:var(--white);
-  font-size:.82rem; font-weight:600; color:var(--ink2);
-  cursor:pointer; transition:all .2s; display:flex; align-items:center; justify-content:center;
-  font-family:'Pretendard',sans-serif;
-}
-.page-btn:hover, .page-arrow:hover:not(:disabled) { border-color:var(--main); color:var(--main); }
-.page-btn.active { background:var(--main); color:#fff; border-color:var(--main); }
-.page-arrow:disabled { opacity:.3; cursor:default; }
-
-/* ── 좋아하는 것들 ── */
+/* 좋아하는 것들 */
 .love-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
-.love-card {
-  background:var(--white); border-radius:16px; padding:2rem;
-  border:1px solid var(--line); display:flex; flex-direction:column;
-  transition:transform .25s,box-shadow .25s,border-color .25s;
-}
+.love-card { background:var(--white); border-radius:16px; padding:2rem; border:1px solid var(--line); transition:transform .25s,box-shadow .25s,border-color .25s; }
 .love-card:hover { transform:translateY(-5px); box-shadow:0 16px 40px rgba(31,26,23,.1); border-color:rgba(181,101,74,.4); }
-.love-icon  { width:52px; height:52px; border-radius:13px; background:var(--soft); font-size:1.6rem; display:flex; align-items:center; justify-content:center; margin-bottom:1.1rem; }
-.love-type  { font-size:.68rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--main); margin-bottom:.3rem; }
+.love-icon { width:52px; height:52px; border-radius:13px; background:var(--soft); font-size:1.6rem; display:flex; align-items:center; justify-content:center; margin-bottom:1.1rem; }
+.love-type { font-size:.68rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--main); margin-bottom:.3rem; }
 .love-title { font-weight:700; font-size:1.05rem; margin-bottom:.55rem; }
-.love-desc  { font-size:.85rem; font-weight:300; color:var(--ink2); line-height:1.7; }
+.love-desc { font-size:.85rem; font-weight:300; color:var(--ink2); line-height:1.7; }
 
-/* ── 방명록 ── */
+/* 방명록 */
 .gb-wrap { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:2rem; align-items:start; }
-.gb-form {
-  background:var(--white); border:1px solid var(--line); border-radius:16px; padding:1.6rem;
-  display:flex; flex-direction:column; gap:.8rem;
-}
+.gb-form { background:var(--white); border:1px solid var(--line); border-radius:16px; padding:1.6rem; display:flex; flex-direction:column; gap:.8rem; }
 .gb-form label { font-size:.74rem; font-weight:700; color:var(--ink2); }
-.gb-form input, .gb-form textarea {
-  width:100%; padding:.7rem .85rem; border:1.5px solid var(--line); border-radius:9px;
-  font-family:'Pretendard',sans-serif; font-size:.9rem; color:var(--ink); background:var(--bg);
-  transition:border-color .2s;
-}
+.gb-form input, .gb-form textarea { width:100%; padding:.7rem .85rem; border:1.5px solid var(--line); border-radius:9px; font-family:inherit; font-size:.9rem; color:var(--ink); background:var(--bg); transition:border-color .2s; }
 .gb-form input:focus, .gb-form textarea:focus { outline:none; border-color:var(--main); background:var(--white); }
 .gb-form textarea { resize:vertical; min-height:110px; line-height:1.6; }
 .gb-count { font-size:.7rem; color:var(--ink3); text-align:right; margin-top:-.45rem; }
@@ -257,25 +195,24 @@ nav {
 .gb-list { display:flex; flex-direction:column; gap:.75rem; }
 .gb-item { background:var(--white); border:1px solid var(--line); border-radius:14px; padding:1rem 1.15rem; }
 .gb-item-head { display:flex; justify-content:space-between; align-items:baseline; gap:.75rem; margin-bottom:.35rem; }
-.gb-name { font-weight:700; font-size:.88rem; color:var(--ink); }
+.gb-name { font-weight:700; font-size:.88rem; }
 .gb-date { font-size:.72rem; color:var(--ink3); white-space:nowrap; }
-.gb-msg  { font-size:.86rem; font-weight:300; color:var(--ink2); line-height:1.7; white-space:pre-wrap; word-break:break-word; }
+.gb-msg { font-size:.86rem; font-weight:300; color:var(--ink2); line-height:1.7; white-space:pre-wrap; word-break:break-word; }
 .gb-empty { font-size:.85rem; color:var(--ink3); padding:1.5rem 0; text-align:center; }
 .gb-more { align-self:center; margin-top:.5rem; }
 
-/* ── Footer ── */
 footer { background:var(--ink); color:rgba(255,255,255,.45); padding:2.75rem 2.5rem; text-align:center; }
 .f-logo { font-family:'DM Serif Display',serif; font-size:1.15rem; color:#fff; margin-bottom:.5rem; }
 .f-logo span { color:var(--main2); }
 footer p { font-size:.78rem; }
 
-/* ── 반응형 ── */
+/* 반응형 */
 @media(max-width:900px) {
   .hero { grid-template-columns:1fr; padding-top:80px; }
   .hero-card { display:none; }
   .about-grid { grid-template-columns:1fr; gap:2rem; }
   .about-photo { aspect-ratio:1/1; max-width:220px; }
-  .log-grid  { grid-template-columns:repeat(2,1fr); }
+  .album-grid { grid-template-columns:repeat(2,1fr); }
   .love-grid { grid-template-columns:repeat(2,1fr); }
   .gb-wrap { grid-template-columns:1fr; }
 }
@@ -283,65 +220,67 @@ footer p { font-size:.78rem; }
   nav { padding:0 1.25rem; }
   .nav-links { gap:1.1rem; }
   .section,.section-full .inner { padding:5rem 1.25rem; }
-  .log-grid, .love-grid { grid-template-columns:1fr; }
+  .album-grid, .love-grid { grid-template-columns:1fr; }
+  .av-head-in { padding:.8rem 1.25rem; }
+  .av-body { padding:1.75rem 1.25rem 4rem; }
+  .av-grid { columns:2; column-gap:8px; }
+  .av-grid figure { margin-bottom:8px; }
+  .lb-img { max-width:100%; max-height:calc(100% - 150px); border-radius:0; }
+  .lb-prev, .lb-next { top:auto; bottom:3.4rem; transform:none; }
+  .lb-info { bottom:1rem; }
+  .av-nav { flex-direction:column; }
+  .av-nav button { max-width:100%; }
 }
 </style>
 </head>
 <body>
 
-<!-- 배경음악 -->
-<audio id="bgm" loop>
-  <source src="When-I-dream.mp3" type="audio/mpeg">
-</audio>
+<audio id="bgm" loop><source src="When-I-dream.mp3" type="audio/mpeg"></audio>
 <button class="music-btn" id="musicBtn" title="배경음악 on/off">♪</button>
 
-<!-- 네비 -->
 <nav>
   <div class="nav-logo">JIEUN<span>'s</span> Days</div>
   <ul class="nav-links">
     <li><a href="#about">소개</a></li>
-    <li><a href="#log">기록</a></li>
+    <li><a href="#albums">앨범</a></li>
     <li><a href="#loves">좋아하는 것</a></li>
     <li><a href="#guestbook">방명록</a></li>
   </ul>
 </nav>
 
-<!-- ①  H E R O -->
+<!-- ① HERO -->
 <div class="hero" id="home">
   <div>
     <div class="hero-eyebrow">🌿 Finding Joy in What I Love</div>
     <h1 class="hero-name">안녕하세요,<br><em>JIEUN</em>입니다</h1>
-    <p class="hero-desc">내가 사랑하는 것에서 행복을 찾습니다.<br>일하는 엄마로 하루를 꽉 채워 살고, 틈이 나면 산으로, 코트로, 책 속으로 떠나요.</p>
+    <p class="hero-desc">내가 사랑하는 것에서 행복을 찾습니다.<br>일하는 엄마로 하루를 꽉 채워 살고, 틈이 나면 산으로, 바다로, 아이들 손을 잡고 길 위로 떠나요.</p>
     <div class="hero-tags">
-      <span class="tag">⛰️ 등산</span>
-      <span class="tag">🥾 트래킹</span>
-      <span class="tag">✈️ 여행</span>
-      <span class="tag">📚 독서</span>
-      <span class="tag">🎾 테니스</span>
-      <span class="tag">🍳 요리</span>
-      <span class="tag">👧👦 두 아이 엄마</span>
+      <span class="tag">⛰️ 등산</span><span class="tag">🥾 트래킹</span><span class="tag">✈️ 여행</span>
+      <span class="tag">📚 독서</span><span class="tag">🎾 테니스</span><span class="tag">🍳 요리</span><span class="tag">👧👦 두 아이 엄마</span>
     </div>
     <div class="hero-cta">
-      <a href="#about" class="btn btn-primary">더 알아보기</a>
-      <a href="#log"   class="btn btn-outline">기록 보기</a>
+      <a href="#albums" class="btn btn-primary">앨범 보기</a>
+      <a href="#about" class="btn btn-outline">더 알아보기</a>
     </div>
   </div>
-
-  <!-- 오른쪽 카드 -->
   <div class="hero-card">
-    <div class="card-photo"><img src="photos/profile.jpg" alt="JIEUN 프로필"></div>
+    <div class="card-photo"><img src="icons/profile.jpg" alt="JIEUN 프로필"></div>
     <div class="card-name">JIEUN</div>
     <div class="card-role">Working Mom · Explorer</div>
     <p class="card-bio">공무원으로 일하며 두 아이를 키우는 엄마. 바쁜 하루 사이사이, 좋아하는 것들로 나를 채워가는 중이에요.</p>
     <div class="card-list">
       <div class="card-row"><span class="card-icon">🏛️</span> 공무원 · 직장생활</div>
       <div class="card-row"><span class="card-icon">🧸</span> 두 아이의 엄마</div>
-      <div class="card-row"><span class="card-icon">⛰️</span> 산·코트·책·부엌에서 찾는 행복</div>
+      <div class="card-row"><span class="card-icon">⛰️</span> 산·바다·책·부엌에서 찾는 행복</div>
+    </div>
+    <div class="card-stats">
+      <div><b id="statAlbums">0</b><span>앨범</span></div>
+      <div><b id="statPhotos">0</b><span>사진</span></div>
     </div>
   </div>
 </div>
 
-<!-- ②  A B O U T -->
+<!-- ② ABOUT -->
 <div class="section-full" id="about">
   <div class="inner">
     <div class="reveal">
@@ -350,21 +289,18 @@ footer p { font-size:.78rem; }
       <div class="bar"></div>
     </div>
     <div class="about-grid reveal">
-      <div class="about-photo">
-        <img src="photos/hike-2026-11-jebibong.jpg" alt="제비봉 정상">
-      </div>
+      <div class="about-photo"><img src="albums/2026-autumn-hike/04.jpg" alt="산행 중인 JIEUN"></div>
       <div class="about-text">
         <p>안녕하세요, <strong>JIEUN</strong>입니다. 평일에는 <strong>공무원</strong>으로 일하고, 퇴근하면 <strong>두 아이의 엄마</strong>로 또 하루를 삽니다. 정신없이 바쁘지만, 그 바쁨 속에서도 나를 잃지 않으려고 해요.</p>
         <p>그래서 좋아하는 것들을 꼭 챙깁니다. 주말엔 <strong>산에 오르고 트래킹</strong>을 하고, 코트에서 <strong>테니스</strong>공을 치고, 시간이 나면 <strong>여행</strong>을 떠나요. 잠들기 전 몇 페이지의 <strong>독서</strong>, 가족을 위해 차리는 <strong>요리</strong>도 저에게는 소중한 쉼표예요.</p>
-        <p>거창한 행복보다, 내가 사랑하는 것들 안에서 찾는 작은 행복을 믿습니다. 이곳은 그 순간들을 모아두는 저만의 작은 기록장이에요 😊</p>
+        <p>거창한 행복보다, 내가 사랑하는 것들 안에서 찾는 작은 행복을 믿습니다. 이곳은 그 순간들을 앨범으로 모아두는 저만의 작은 사진첩이에요 😊</p>
         <p class="about-quote">"내가 사랑하는 것에서 행복 찾기"</p>
-
         <div style="margin-top:2rem; padding-top:1.75rem; border-top:1px solid var(--line);">
           <p class="mini-label">My Roles</p>
           <div class="role-list">
             <div class="role-item"><span class="ri">🏛️</span><div><div class="rt">공무원</div><div class="rd">성실하게, 묵묵하게 일하는 직장인</div></div></div>
             <div class="role-item"><span class="ri">👧👦</span><div><div class="rt">두 아이의 엄마</div><div class="rd">매일이 배움인 육아 현장</div></div></div>
-            <div class="role-item"><span class="ri">🥾</span><div><div class="rt">주말 탐험가</div><div class="rd">산, 길, 코트, 그리고 여행지</div></div></div>
+            <div class="role-item"><span class="ri">🥾</span><div><div class="rt">주말 탐험가</div><div class="rd">산, 바다, 코트, 그리고 여행지</div></div></div>
           </div>
         </div>
       </div>
@@ -372,182 +308,19 @@ footer p { font-size:.78rem; }
   </div>
 </div>
 
-<!-- ③  기록 -->
-<section class="section" id="log">
+<!-- ③ 앨범 -->
+<section class="section" id="albums">
   <div class="reveal">
-    <p class="s-label">My Moments</p>
-    <h2 class="s-title">행복한 순간들</h2>
+    <p class="s-label">Photo Albums</p>
+    <h2 class="s-title">우리의 앨범</h2>
     <div class="bar"></div>
-    <p class="s-desc">산 위에서, 코트 위에서, 그리고 오래된 사진 속에서 — 좋아하는 것들과 함께한 순간을 모았습니다.</p>
+    <p class="s-desc">계절마다, 여행마다 한 권씩 — 앨범을 누르면 그날의 사진을 모두 볼 수 있어요.</p>
   </div>
-
-  <div class="filter-bar reveal">
-    <button class="filter-btn active" data-filter="전체">전체</button>
-    <button class="filter-btn" data-filter="등산">⛰️ 등산·트래킹</button>
-    <button class="filter-btn" data-filter="테니스">🎾 테니스</button>
-    <button class="filter-btn" data-filter="여행">✈️ 여행</button>
-    <button class="filter-btn" data-filter="일상">🍳 일상·요리·독서</button>
-    <button class="filter-btn" data-filter="추억">📷 추억</button>
-  </div>
-
-  <!--
-  ★ 새 카드 추가 방법 ★
-  아래 블록을 복사 → log-grid 맨 위에 붙여넣기 → 내용만 수정!
-  data-cat 은 등산 / 테니스 / 여행 / 일상 / 추억 중 하나
-
-  <div class="log-card" data-cat="여행">
-    <div class="log-thumb">
-      <img src="photos/파일명.jpg">
-      <span class="log-date-badge">2026. 12</span>
-    </div>
-    <div class="log-body">
-      <p class="log-meta">여행</p>
-      <h3 class="log-title">제목</h3>
-      <p class="log-desc">짧은 메모</p>
-    </div>
-  </div>
-  -->
-
-  <div class="log-grid" id="logGrid">
-
-    <div class="log-card" data-cat="등산">
-      <div class="log-thumb">
-        <img src="photos/hike-2026-11-rock.jpg">
-        <span class="log-date-badge">2026. 11</span>
-      </div>
-      <div class="log-body">
-        <p class="log-meta">등산</p>
-        <h3 class="log-title">바위 위에서, 충주호를 품고</h3>
-        <p class="log-desc">오르는 길은 힘들어도, 이 풍경 앞에 앉으면 다 괜찮아진다</p>
-      </div>
-    </div>
-
-    <div class="log-card" data-cat="테니스">
-      <div class="log-thumb">
-        <img src="photos/tennis-dad-selfie.jpg" style="object-position:center 35%;">
-        <span class="log-date-badge">2026. 12</span>
-      </div>
-      <div class="log-body">
-        <p class="log-meta">테니스</p>
-        <h3 class="log-title">아빠와 같은 코트에서</h3>
-        <p class="log-desc">라켓을 들고 나란히 선 날, 파이팅 한 번에 웃음이 먼저 터졌다</p>
-      </div>
-    </div>
-
-    <div class="log-card" data-cat="등산">
-      <div class="log-thumb">
-        <img src="photos/hike-2026-11-jebibong.jpg">
-        <span class="log-date-badge">2026. 11</span>
-      </div>
-      <div class="log-body">
-        <p class="log-meta">등산</p>
-        <h3 class="log-title">제비봉 721m</h3>
-        <p class="log-desc">아빠와 함께 오른 정상, 엄마가 아닌 '나'로 서 있는 시간</p>
-      </div>
-    </div>
-
-    <div class="log-card" data-cat="테니스">
-      <div class="log-thumb">
-        <img src="photos/tennis-forehand.jpg" style="object-position:center 60%;">
-        <span class="log-date-badge">2026. 12</span>
-      </div>
-      <div class="log-body">
-        <p class="log-meta">테니스</p>
-        <h3 class="log-title">한 번 더, 포핸드</h3>
-        <p class="log-desc">공 하나에 집중하는 시간, 머릿속이 맑아지는 순간</p>
-      </div>
-    </div>
-
-    <div class="log-card" data-cat="등산">
-      <div class="log-thumb">
-        <img src="photos/hike-2026-11-view.jpg">
-        <span class="log-date-badge">2026. 11</span>
-      </div>
-      <div class="log-body">
-        <p class="log-meta">등산</p>
-        <h3 class="log-title">산 위에서 내려다본 호수</h3>
-        <p class="log-desc">첩첩 능선과 굽이치는 물길, 걸어서만 만날 수 있는 풍경</p>
-      </div>
-    </div>
-
-    <div class="log-card" data-cat="테니스">
-      <div class="log-thumb">
-        <img src="photos/tennis-lesson-b.jpg">
-        <span class="log-date-badge">2026. 12</span>
-      </div>
-      <div class="log-body">
-        <p class="log-meta">테니스</p>
-        <h3 class="log-title">공 바구니 가득, 연습하는 날</h3>
-        <p class="log-desc">추운 날씨에도 장갑 끼고 코트로 — 꾸준함이 실력이 된다</p>
-      </div>
-    </div>
-
-    <div class="log-card" data-cat="테니스">
-      <div class="log-thumb">
-        <img src="photos/tennis-night.jpg">
-        <span class="log-date-badge">2026. 12</span>
-      </div>
-      <div class="log-body">
-        <p class="log-meta">테니스</p>
-        <h3 class="log-title">불 켜진 밤의 코트</h3>
-        <p class="log-desc">하루를 마치고 나온 야간 테니스, 쌓인 피로가 공과 함께 날아간다</p>
-      </div>
-    </div>
-
-    <div class="log-card" data-cat="테니스">
-      <div class="log-thumb">
-        <img src="photos/tennis-swing.jpg" style="object-position:center 60%;">
-        <span class="log-date-badge">2026. 12</span>
-      </div>
-      <div class="log-body">
-        <p class="log-meta">테니스</p>
-        <h3 class="log-title">스윙 자세 점검 중</h3>
-        <p class="log-desc">어제보다 조금 더 나아진 오늘의 나</p>
-      </div>
-    </div>
-
-    <div class="log-card" data-cat="테니스">
-      <div class="log-thumb">
-        <img src="photos/tennis-court.jpg">
-        <span class="log-date-badge">2026. 12</span>
-      </div>
-      <div class="log-body">
-        <p class="log-meta">테니스</p>
-        <h3 class="log-title">산 아래 테니스 코트</h3>
-        <p class="log-desc">흐린 하늘 아래에서도 코트 위의 나는 늘 맑음</p>
-      </div>
-    </div>
-
-    <div class="log-card" data-cat="추억">
-      <div class="log-thumb">
-        <img src="photos/memory-piano.jpg">
-        <span class="log-date-badge">어린 시절</span>
-      </div>
-      <div class="log-body">
-        <p class="log-meta">추억</p>
-        <h3 class="log-title">피아노 앞의 작은 숙녀</h3>
-        <p class="log-desc">올림머리에 하얀 드레스, 액자 속 그 아이가 이제 두 아이의 엄마가 되었다</p>
-      </div>
-    </div>
-
-    <div class="log-card" data-cat="추억">
-      <div class="log-thumb">
-        <img src="photos/memory-graduation.jpg" style="object-position:center 40%;">
-        <span class="log-date-badge">어린 시절</span>
-      </div>
-      <div class="log-body">
-        <p class="log-meta">추억</p>
-        <h3 class="log-title">유치원 졸업 사진</h3>
-        <p class="log-desc">사각모를 눌러쓴 똘망똘망한 눈빛, 그때부터 야무졌던 나</p>
-      </div>
-    </div>
-
-  </div><!-- /log-grid -->
-
-  <div class="pagination" id="pagination"></div>
+  <div class="year-bar reveal" id="yearBar"></div>
+  <div class="album-grid" id="albumGrid"></div>
 </section>
 
-<!-- ④  좋아하는 것들 -->
+<!-- ④ 좋아하는 것들 -->
 <div class="section-full" id="loves">
   <div class="inner">
     <div class="reveal">
@@ -557,47 +330,17 @@ footer p { font-size:.78rem; }
       <p class="s-desc">행복은 멀리 있지 않았어요. 좋아하는 것들을 하나씩 꺼내 보면, 거기에 늘 있었습니다.</p>
     </div>
     <div class="love-grid reveal">
-      <div class="love-card">
-        <div class="love-icon">⛰️</div>
-        <p class="love-type">Hiking</p>
-        <h3 class="love-title">등산</h3>
-        <p class="love-desc">한 걸음씩 오르다 보면 어느새 정상. 땀 흘린 만큼 넓어지는 풍경이 좋아요.</p>
-      </div>
-      <div class="love-card">
-        <div class="love-icon">🥾</div>
-        <p class="love-type">Trekking</p>
-        <h3 class="love-title">트래킹</h3>
-        <p class="love-desc">숲길, 둘레길, 호숫가 — 천천히 걸으며 생각을 정리하는 시간.</p>
-      </div>
-      <div class="love-card">
-        <div class="love-icon">✈️</div>
-        <p class="love-type">Travel</p>
-        <h3 class="love-title">여행</h3>
-        <p class="love-desc">낯선 곳에서 새로운 나를 만나고, 가족과 함께 추억을 한 겹 더 쌓아요.</p>
-      </div>
-      <div class="love-card">
-        <div class="love-icon">📚</div>
-        <p class="love-type">Reading</p>
-        <h3 class="love-title">독서</h3>
-        <p class="love-desc">아이들이 잠든 뒤 펼치는 책 몇 페이지. 하루 중 가장 조용하고 단단한 순간.</p>
-      </div>
-      <div class="love-card">
-        <div class="love-icon">🎾</div>
-        <p class="love-type">Tennis</p>
-        <h3 class="love-title">테니스</h3>
-        <p class="love-desc">라켓에 공이 맞는 '탕' 소리. 스트레스가 한 번에 날아가는 마법이에요.</p>
-      </div>
-      <div class="love-card">
-        <div class="love-icon">🍳</div>
-        <p class="love-type">Cooking</p>
-        <h3 class="love-title">요리</h3>
-        <p class="love-desc">맛있게 먹어주는 가족의 얼굴이 최고의 레시피. 부엌은 저의 작은 작업실이에요.</p>
-      </div>
+      <div class="love-card"><div class="love-icon">⛰️</div><p class="love-type">Hiking</p><h3 class="love-title">등산</h3><p class="love-desc">한 걸음씩 오르다 보면 어느새 정상. 땀 흘린 만큼 넓어지는 풍경이 좋아요.</p></div>
+      <div class="love-card"><div class="love-icon">🥾</div><p class="love-type">Trekking</p><h3 class="love-title">트래킹</h3><p class="love-desc">숲길, 둘레길, 호숫가 — 천천히 걸으며 생각을 정리하는 시간.</p></div>
+      <div class="love-card"><div class="love-icon">✈️</div><p class="love-type">Travel</p><h3 class="love-title">여행</h3><p class="love-desc">낯선 곳에서 새로운 나를 만나고, 가족과 함께 추억을 한 겹 더 쌓아요.</p></div>
+      <div class="love-card"><div class="love-icon">📚</div><p class="love-type">Reading</p><h3 class="love-title">독서</h3><p class="love-desc">아이들이 잠든 뒤 펼치는 책 몇 페이지. 하루 중 가장 조용하고 단단한 순간.</p></div>
+      <div class="love-card"><div class="love-icon">🎾</div><p class="love-type">Tennis</p><h3 class="love-title">테니스</h3><p class="love-desc">라켓에 공이 맞는 '탕' 소리. 스트레스가 한 번에 날아가는 마법이에요.</p></div>
+      <div class="love-card"><div class="love-icon">🍳</div><p class="love-type">Cooking</p><h3 class="love-title">요리</h3><p class="love-desc">맛있게 먹어주는 가족의 얼굴이 최고의 레시피. 부엌은 저의 작은 작업실이에요.</p></div>
     </div>
   </div>
 </div>
 
-<!-- ⑤  방명록 -->
+<!-- ⑤ 방명록 -->
 <section class="section" id="guestbook">
   <div class="reveal">
     <p class="s-label">Guestbook</p>
@@ -616,9 +359,7 @@ footer p { font-size:.78rem; }
       <button class="btn btn-primary" type="submit" id="gbSubmit">남기기</button>
       <p class="gb-status" id="gbStatus" role="status"></p>
     </form>
-    <div class="gb-list" id="gbList">
-      <p class="gb-empty">방명록을 불러오는 중이에요…</p>
-    </div>
+    <div class="gb-list" id="gbList"><p class="gb-empty">방명록을 불러오는 중이에요…</p></div>
   </div>
 </section>
 
@@ -628,107 +369,179 @@ footer p { font-size:.78rem; }
   <p>© 2026 JIEUN</p>
 </footer>
 
+<!-- 앨범 열기 화면 -->
+<div class="album-view" id="albumView" aria-hidden="true">
+  <div class="av-head"><div class="av-head-in">
+    <button class="av-back" id="avBack">← 앨범 목록</button>
+    <div class="av-head-title" id="avHeadTitle"></div>
+  </div></div>
+  <div class="av-body">
+    <p class="av-date" id="avDate"></p>
+    <h2 class="av-title" id="avTitle"></h2>
+    <p class="av-desc" id="avDesc"></p>
+    <div class="av-grid" id="avGrid"></div>
+    <div class="av-nav" id="avNav"></div>
+  </div>
+</div>
+
 <!-- 사진 크게 보기 -->
-<div class="photo-viewer" id="photoViewer">
-  <button class="photo-viewer-close" aria-label="닫기">✕</button>
-  <img id="photoViewerImg" alt="">
+<div class="lightbox" id="lightbox">
+  <img class="lb-img" id="lbImg" alt="">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="닫기">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="이전 사진">‹</button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="다음 사진">›</button>
+  <div class="lb-info" id="lbInfo"></div>
 </div>
 
 <script>
-/* ── 배경음악 ── */
-const bgm  = document.getElementById('bgm');
-const mBtn = document.getElementById('musicBtn');
-let on = false;
-bgm.volume = 0.35;
-function setPlaying(p){ on=p; mBtn.textContent = p ? '♫' : '♪'; mBtn.classList.toggle('playing', p); }
-window.addEventListener('click', () => {
-  if (!on) bgm.play().then(() => setPlaying(true)).catch(()=>{});
-}, { once: true });
-mBtn.addEventListener('click', e => {
-  e.stopPropagation();
-  if (on) { bgm.pause(); setPlaying(false); }
-  else    { bgm.play().then(() => setPlaying(true)).catch(()=>{}); }
+/* ==========================================================
+   ★ 앨범 데이터 ★
+   새 앨범 추가: 아래 목록 맨 위에 { ... } 블록 하나를 복사해서 수정
+   - id    : albums 폴더 안의 폴더 이름 (사진은 01.jpg, 02.jpg … / 작은 사진은 t 폴더)
+   - cover : 표지로 쓸 사진 번호
+   - photos: [사진 번호, '촬영 날짜'] 순서대로
+   ========================================================== */
+const ALBUMS = [
+  { id:'2026-autumn-hike', year:2026, period:'2026. 09 – 11', title:'가을, 산을 오르다', cover:3,
+    desc:'산성 돌담 위에서, 호수를 내려다보는 바위 위에서. 한 걸음씩 오른 만큼 가을이 깊어졌어요.',
+    photos:[[1,'2026.09.24'],[2,'2026.09.24'],[3,'2026.10.29'],[4,'2026.10.29'],[5,'2026.11.11'],[6,'2026.11.11']] },
+  { id:'2026-summer-camping', year:2026, period:'2026. 08 – 09', title:'여름 캠핑, 타프 아래에서', cover:1,
+    desc:'아빠와 아이들, 그늘 아래 둘러앉아 먹고 웃고 쉬었던 여름날.',
+    photos:[[1,'2026.08.22'],[2,'2026.08.22'],[3,'2026.08.22'],[4,'2026.09.19']] },
+  { id:'2026-spring-ridge', year:2026, period:'2026. 05', title:'봄, 능선 위에서', cover:1,
+    desc:'파란 하늘이 끝까지 이어지던 능선길, 그리고 월악산 영봉 정상까지.',
+    photos:[[1,'2026.05.05'],[2,'2026.05.05'],[3,'2026.05.05'],[4,'2026.05.22']] },
+  { id:'2025-autumn', year:2025, period:'2025. 10 – 11', title:'2025 가을 나들이', cover:5,
+    desc:'호수가 내려다보이는 전망대, 아이들의 신나는 행사, 단풍 든 산자락 — 가을을 꼭꼭 눌러 담았어요.',
+    photos:[[1,'2025.10.05'],[2,'2025.10.11'],[3,'2025.10.11'],[4,'2025.10.18'],[5,'2025.11.10']] },
+  { id:'2025-jeju', year:2025, period:'2025. 08', title:'제주 가족여행', cover:5,
+    desc:'산방산 아래 말 타기, 바닷가 바위 위의 만세, 그리고 "2025.8." 오므라이스까지. 온 가족이 함께한 여름 제주.',
+    photos:[[1,'2025.08.04'],[2,'2025.08.05'],[3,'2025.08.05'],[4,'2025.08.05'],[5,'2025.08.05'],[6,'2025.08.06'],[7,'2025.08.07'],[8,'2025.08.07'],[9,'2025.08.07']] },
+  { id:'2025-spring-summer', year:2025, period:'2025. 02 – 07', title:'아이들과 보낸 봄·여름', cover:10,
+    desc:'볼 비비는 셀카, 장난감 가득한 거실, 초록 언덕, 손잡고 걷던 저녁 산책길.',
+    photos:[[1,''],[2,'2025.02.22'],[3,'2025.02.22'],[4,'2025.02.22'],[5,'2025.05.18'],[6,'2025.05.18'],[7,'2025.05.27'],[8,'2025.05.27'],[9,'2025.06.28'],[10,'2025.07.06'],[11,'2025.07.06']] },
+  { id:'2024-autumn', year:2024, period:'2024. 09 – 10', title:'2024 가을, 아이들과', cover:5,
+    desc:'카페에서 장난치던 오후, 갯벌에서 신난 아이들, 억새밭에서 번쩍 안아 올린 순간.',
+    photos:[[1,'2024.09.07'],[2,'2024.10.12'],[3,'2024.10.12'],[4,'2024.10.19'],[5,'2024.10.20']] },
+  { id:'2024-summer', year:2024, period:'2024. 06 – 07', title:'수국과 바다의 여름', cover:3,
+    desc:'수국이 흐드러진 정원, 바다가 보이는 테라스, 그리고 푸른 수족관 앞에서.',
+    photos:[[1,'2024.06.16'],[2,'2024.07.30'],[3,'2024.07.31'],[4,'2024.07.31']] },
+  { id:'2019-spain', year:2019, period:'2019. 04 – 05', title:'스페인 여행', cover:7,
+    desc:'바르셀로나의 항구와 골목, 세비야 스페인 광장, 그리고 상그리아 한 잔. 오롯이 나를 위한 여행.',
+    photos:[[1,'2019.04.29'],[2,'2019.04.30'],[3,'2019.04.30'],[4,'2019.05.02'],[5,'2019.05.02'],[6,'2019.05.02'],[7,'2019.05.04'],[8,''],[9,'']] },
+];
+
+const pad = n => String(n).padStart(2,'0');
+const big = (a,n) => `albums/${a.id}/${pad(n)}.jpg`;
+const thumb = (a,n) => `albums/${a.id}/t/${pad(n)}.jpg`;
+const $ = id => document.getElementById(id);
+
+/* 통계 */
+$('statAlbums').textContent = ALBUMS.length;
+$('statPhotos').textContent = ALBUMS.reduce((s,a)=>s+a.photos.length,0);
+
+/* 앨범 목록 + 연도 버튼 */
+const grid = $('albumGrid'), yearBar = $('yearBar');
+let openedInPage = false;
+ALBUMS.forEach(a => {
+  const b = document.createElement('button');
+  b.className = 'album'; b.dataset.year = a.year;
+  b.innerHTML = `<div class="album-cover"><img loading="lazy" src="${thumb(a,a.cover)}" alt=""><span class="album-count">📷 ${a.photos.length}</span></div>
+    <p class="album-date">${a.period}</p><h3 class="album-title"></h3><p class="album-desc"></p>`;
+  b.querySelector('.album-title').textContent = a.title;
+  b.querySelector('.album-desc').textContent = a.desc;
+  b.onclick = () => { openedInPage = true; location.hash = 'album/' + a.id; };
+  grid.appendChild(b);
+});
+['전체', ...new Set(ALBUMS.map(a=>a.year))].forEach((y,i) => {
+  const b = document.createElement('button');
+  b.className = 'year-btn' + (i===0?' active':''); b.textContent = y;
+  b.onclick = () => {
+    yearBar.querySelectorAll('.year-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+    grid.querySelectorAll('.album').forEach(el => el.classList.toggle('hidden', y!=='전체' && el.dataset.year!=String(y)));
+  };
+  yearBar.appendChild(b);
 });
 
-/* ── 필터 + 페이지네이션 ── */
-const PER_PAGE = 6;
-let currentCat = '전체', currentPage = 1;
-const grid = document.getElementById('logGrid');
-
-function getFilteredCards() {
-  return [...document.querySelectorAll('.log-card')].filter(c => currentCat === '전체' || c.dataset.cat === currentCat);
-}
-function renderPage() {
-  const cards = getFilteredCards();
-  const pages = Math.max(1, Math.ceil(cards.length / PER_PAGE));
-  if (currentPage > pages) currentPage = 1;
-  const start = (currentPage - 1) * PER_PAGE, end = start + PER_PAGE;
-  document.querySelectorAll('.log-card').forEach(c => c.classList.add('hidden'));
-  cards.forEach((c, i) => { if (i >= start && i < end) c.classList.remove('hidden'); });
-
-  const old = document.getElementById('logEmpty'); if (old) old.remove();
-  if (!cards.length) {
-    const p = document.createElement('p');
-    p.id = 'logEmpty'; p.className = 'gb-empty'; p.style.gridColumn = '1/-1';
-    p.textContent = '곧 이곳에도 이야기가 채워질 거예요 🌱';
-    grid.appendChild(p);
-  }
-
-  const pg = document.getElementById('pagination');
-  pg.innerHTML = '';
-  if (pages <= 1) return;
-  const mk = (cls, html, dis, fn) => { const b=document.createElement('button'); b.className=cls; b.innerHTML=html; b.disabled=dis; b.onclick=()=>{fn(); renderPage(); scrollToLog();}; pg.appendChild(b); };
-  mk('page-arrow','&#8592;', currentPage===1, ()=>currentPage--);
-  for (let i = 1; i <= pages; i++) mk('page-btn'+(i===currentPage?' active':''), i, false, ()=>currentPage=i);
-  mk('page-arrow','&#8594;', currentPage===pages, ()=>currentPage++);
-}
-function scrollToLog() { document.getElementById('log').scrollIntoView({ behavior:'smooth', block:'start' }); }
-document.querySelectorAll('.filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentCat = btn.dataset.filter; currentPage = 1;
-    renderPage();
+/* 앨범 열기 (주소 #album/아이디 — 핸드폰 뒤로가기로 닫히고, 앨범 링크만 따로 보낼 수도 있어요) */
+const view = $('albumView');
+let cur = null, idx = 0;
+function openAlbum(a){
+  closeLB(); cur = a;
+  $('avHeadTitle').textContent = a.title;
+  $('avDate').textContent = a.period + ' · 사진 ' + a.photos.length + '장';
+  $('avTitle').textContent = a.title;
+  $('avDesc').textContent = a.desc;
+  const g = $('avGrid'); g.innerHTML = '';
+  a.photos.forEach(([n,d],i) => {
+    const f = document.createElement('figure');
+    f.innerHTML = `<img loading="lazy" src="${thumb(a,n)}" alt="">` + (d ? `<figcaption>${d}</figcaption>` : '');
+    f.onclick = () => openLB(i);
+    g.appendChild(f);
   });
-});
-renderPage();
+  const k = ALBUMS.indexOf(a), nav = $('avNav'); nav.innerHTML = '';
+  const mk = (t, cls, lab) => { if(!t) return; const b=document.createElement('button'); b.className=cls;
+    b.innerHTML = `<small>${lab}</small><b></b>`; b.querySelector('b').textContent = t.title;
+    b.onclick = () => location.replace('#album/' + t.id); nav.appendChild(b); };
+  mk(ALBUMS[k-1], 'prev', '← 더 최근 앨범'); mk(ALBUMS[k+1], 'next', '지난 앨범 →');
+  view.classList.add('open'); view.setAttribute('aria-hidden','false'); view.scrollTop = 0;
+  document.body.classList.add('lock');
+}
+function closeAlbum(){
+  closeLB(); cur = null;
+  view.classList.remove('open'); view.setAttribute('aria-hidden','true');
+  document.body.classList.remove('lock');
+}
+function route(){
+  const m = location.hash.match(/^#album\/(.+)$/);
+  const a = m && ALBUMS.find(x => x.id === decodeURIComponent(m[1]));
+  if (a) openAlbum(a);
+  else if (cur) { closeAlbum(); $('albums').scrollIntoView({block:'start'}); }
+}
+window.addEventListener('hashchange', route);
+$('avBack').onclick = () => { if (openedInPage) history.back(); else location.hash = 'albums'; };
+route();
 
-/* ── 스크롤 reveal ── */
-const io = new IntersectionObserver(entries =>
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }), { threshold: 0.1 });
+/* 사진 크게 보기 + 좌우 넘기기 (스와이프·키보드) */
+const lb = $('lightbox'), lbImg = $('lbImg');
+function showLB(){
+  const [n,d] = cur.photos[idx];
+  lbImg.src = big(cur,n);
+  $('lbInfo').innerHTML = `<b>${idx+1} / ${cur.photos.length}</b>` + (d ? ` · ${d}` : '');
+  const nx = cur.photos[(idx+1) % cur.photos.length]; new Image().src = big(cur,nx[0]); // 다음 사진 미리 불러오기
+}
+function openLB(i){ idx = i; showLB(); lb.classList.add('open'); }
+function closeLB(){ lb.classList.remove('open'); lbImg.removeAttribute('src'); }
+function step(d){ if(!cur) return; idx = (idx + d + cur.photos.length) % cur.photos.length; showLB(); }
+$('lbPrev').onclick = e => { e.stopPropagation(); step(-1); };
+$('lbNext').onclick = e => { e.stopPropagation(); step(1); };
+$('lbClose').onclick = e => { e.stopPropagation(); closeLB(); };
+lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
+document.addEventListener('keydown', e => {
+  if (lb.classList.contains('open')) {
+    if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'Escape') closeLB();
+  } else if (cur && e.key === 'Escape') $('avBack').click();
+});
+let sx = null;
+lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, {passive:true});
+lb.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 45) step(dx < 0 ? 1 : -1); sx = null; });
+
+/* 배경음악 */
+const bgm = $('bgm'), mBtn = $('musicBtn'); let on = false; bgm.volume = 0.35;
+function setPlaying(p){ on=p; mBtn.textContent = p ? '♫' : '♪'; mBtn.classList.toggle('playing', p); }
+window.addEventListener('click', () => { if (!on) bgm.play().then(()=>setPlaying(true)).catch(()=>{}); }, { once:true });
+mBtn.addEventListener('click', e => { e.stopPropagation(); if (on) { bgm.pause(); setPlaying(false); } else bgm.play().then(()=>setPlaying(true)).catch(()=>{}); });
+
+/* 스크롤 reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }), { threshold:0.1 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-/* ── 사진 크게 보기 ── */
+/* 방명록 */
 (function(){
-  const viewer = document.getElementById('photoViewer');
-  const big = document.getElementById('photoViewerImg');
-  grid.addEventListener('click', e => {
-    const img = e.target.closest('.log-thumb img');
-    if (!img) return;
-    big.src = img.src; viewer.classList.add('open'); document.body.style.overflow = 'hidden';
-  });
-  function close(){ viewer.classList.remove('open'); big.removeAttribute('src'); document.body.style.overflow = ''; }
-  viewer.addEventListener('click', close);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-})();
-
-/* ── 방명록 ── */
-(function(){
-  // ★ 구글 Apps Script 배포 주소(웹 앱 URL)를 아래 따옴표 안에 붙여넣으세요 ★
-  //   (지은이 전용 새 구글 시트로 만들어야 아빠 홈피 방명록과 섞이지 않아요)
   const GUESTBOOK_URL = 'https://script.google.com/macros/s/AKfycbxe3pLhBdrRDghiYqJLtwMH82ujIVHirvooMOqC6d27mR0JmMBpXMIR3pnM0A8iW2p8/exec';
   const PER = 5;
-  const list = document.getElementById('gbList');
-  const form = document.getElementById('gbForm');
-  const nameEl = document.getElementById('gbName');
-  const msgEl = document.getElementById('gbMsg');
-  const hp = document.getElementById('gbWebsite');
-  const btn = document.getElementById('gbSubmit');
-  const status = document.getElementById('gbStatus');
-  const count = document.getElementById('gbCount');
+  const list = $('gbList'), form = $('gbForm'), nameEl = $('gbName'), msgEl = $('gbMsg'), hp = $('gbWebsite'), btn = $('gbSubmit'), status = $('gbStatus'), count = $('gbCount');
   let entries = [], shown = PER;
-  const ready = GUESTBOOK_URL.indexOf('https://') === 0;
-
   msgEl.addEventListener('input', () => { count.textContent = msgEl.value.length; });
   function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function render(){
@@ -736,50 +549,33 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     if (!entries.length) { list.appendChild(el('p','gb-empty','아직 남겨진 글이 없어요. 첫 인사를 남겨주세요!')); return; }
     entries.slice(0, shown).forEach(it => {
       const item = el('div','gb-item'), head = el('div','gb-item-head');
-      head.appendChild(el('span','gb-name', it.name));
-      head.appendChild(el('span','gb-date', it.date));
-      item.appendChild(head);
-      item.appendChild(el('p','gb-msg', it.msg));
-      list.appendChild(item);
+      head.appendChild(el('span','gb-name', it.name)); head.appendChild(el('span','gb-date', it.date));
+      item.appendChild(head); item.appendChild(el('p','gb-msg', it.msg)); list.appendChild(item);
     });
     if (entries.length > shown) {
       const more = el('button','btn btn-outline gb-more','더보기 (' + (entries.length - shown) + '개 남음)');
-      more.type = 'button'; more.onclick = () => { shown += PER; render(); };
-      list.appendChild(more);
+      more.type = 'button'; more.onclick = () => { shown += PER; render(); }; list.appendChild(more);
     }
   }
   function setStatus(t, err){ status.textContent = t; status.className = 'gb-status' + (err ? ' err' : ''); }
   async function load(){
-    if (!ready) { list.innerHTML = ''; list.appendChild(el('p','gb-empty','방명록을 준비하고 있어요. 곧 열립니다!')); return; }
-    try {
-      const r = await fetch(GUESTBOOK_URL + '?t=' + Date.now());
-      const d = await r.json();
-      entries = (d && d.list) || []; render();
-    } catch (e) {
-      list.innerHTML = ''; list.appendChild(el('p','gb-empty','방명록을 불러오지 못했어요. 잠시 후 다시 시도해주세요.'));
-    }
+    try { const r = await fetch(GUESTBOOK_URL + '?t=' + Date.now()); const d = await r.json(); entries = (d && d.list) || []; render(); }
+    catch (e) { list.innerHTML = ''; list.appendChild(el('p','gb-empty','방명록을 불러오지 못했어요. 잠시 후 다시 시도해주세요.')); }
   }
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const name = nameEl.value.trim(), msg = msgEl.value.trim();
     if (!name || !msg) { setStatus('이름과 인사말을 모두 적어주세요.', true); return; }
-    if (!ready) { setStatus('방명록 준비 중이에요. 조금만 기다려주세요!', true); return; }
     btn.disabled = true; setStatus('저장하는 중…');
     try {
-      const r = await fetch(GUESTBOOK_URL, {
-        method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' },
-        body: JSON.stringify({ name, msg, website: hp.value })
-      });
-      const d = await r.json();
-      if (!d.ok) throw new Error(d.error || 'fail');
-      const t = new Date(), p = n => String(n).padStart(2,'0');
-      entries.unshift({ name, msg, date: t.getFullYear() + '.' + p(t.getMonth()+1) + '.' + p(t.getDate()) });
-      shown = Math.max(shown, PER); render();
-      form.reset(); count.textContent = '0';
+      const r = await fetch(GUESTBOOK_URL, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify({ name, msg, website: hp.value }) });
+      const d = await r.json(); if (!d.ok) throw new Error(d.error || 'fail');
+      const t = new Date();
+      entries.unshift({ name, msg, date: t.getFullYear() + '.' + pad(t.getMonth()+1) + '.' + pad(t.getDate()) });
+      shown = Math.max(shown, PER); render(); form.reset(); count.textContent = '0';
       setStatus('소중한 인사 고맙습니다! 🙏');
-    } catch (err) {
-      setStatus('저장하지 못했어요. 잠시 후 다시 시도해주세요.', true);
-    } finally { btn.disabled = false; }
+    } catch (err) { setStatus('저장하지 못했어요. 잠시 후 다시 시도해주세요.', true); }
+    finally { btn.disabled = false; }
   });
   load();
 })();
